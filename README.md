@@ -2,15 +2,16 @@
 
 🌐 [Читать на русском](README.ru.md)
 
-An end-to-end API testing collection and practical reference built in Postman for the **Restful Booker** REST API, featuring dynamic environment variables, chained CRUD requests, post-response `pm.test` assertions, test data cleanup, and CLI execution via Newman.
+An end-to-end API testing collection, practical reference, and CI workflow built in Postman for the **Restful Booker** REST API, featuring dynamic environment variables, chained CRUD requests, post-response `pm.test` assertions, test data cleanup, CLI execution via Newman, and automated runs in GitHub Actions.
 
 ## Repository Structure
 
-| Path (EN) | Path (RU) | Description |
-| :--- | :--- | :--- |
-| [`postman_cheat_sheet.md`](postman_cheat_sheet.md) | [`postman_cheat_sheet.ru.md`](postman_cheat_sheet.ru.md) | QA reference for variable scopes, `pm.test` assertions, JSON validation, troubleshooting `401`/`403` errors, and Newman CLI commands |
-| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | Postman Collection v2.1 with 6 ordered requests and JavaScript `pm.test` assertions |
-| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Environment variables (`base_url`, credentials, and dynamic `token` / `booking_id` placeholders) |
+| Path (EN)                                                                                                                | Path (RU)                                                                                                                | Description                                                                                                                          |
+| :----------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| [`.github/workflows/newman.yml`](.github/workflows/newman.yml)                                                           | [`.github/workflows/newman.yml`](.github/workflows/newman.yml)                                                           | GitHub Actions workflow that runs the collection via Newman on `push` / `pull_request` to `main` or manual `workflow_dispatch`       |
+| [`postman_cheat_sheet.md`](postman_cheat_sheet.md)                                                                       | [`postman_cheat_sheet.ru.md`](postman_cheat_sheet.ru.md)                                                                 | QA reference for variable scopes, `pm.test` assertions, JSON validation, troubleshooting `401`/`403` errors, and Newman CLI commands |
+| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json)               | [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json)               | Postman Collection v2.1 with 6 ordered requests and JavaScript `pm.test` assertions                                                  |
+| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Environment variables (`base_url`, credentials, and dynamic `token` / `booking_id` placeholders)                                     |
 
 ## Test Scenarios Covered
 
@@ -33,3 +34,12 @@ An end-to-end API testing collection and practical reference built in Postman fo
 npm install -g newman
 newman run collections/restful-booker.postman_collection.json \
   -e environments/restful-booker-prod.postman_environment.json
+````
+
+### Option 3: GitHub Actions (Automated CI)
+
+The workflow in [`.github/workflows/newman.yml`](.github/workflows/newman.yml) sets up Node.js, installs `newman`, and runs the suite automatically:
+
+- On every `push` or `pull_request` targeting `main`.
+- On demand from the **Actions** tab via **Run workflow** (`workflow_dispatch`).
+- With `--bail` enabled so the run stops immediately on the first failed request or `pm.test` assertion.
