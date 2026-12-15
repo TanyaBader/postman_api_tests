@@ -2,14 +2,15 @@
 
 🌐 [Read in English](README.md)
 
-Коллекция сквозных API-проверок в Postman для учебного стенда **Restful Booker**: цепочка CRUD-запросов с динамической передачей переменных окружения, автопроверками на JavaScript (`pm.test`), очисткой тестовых данных после прогона и запуском из консоли через Newman.
+Коллекция сквозных API-проверок и практический справочник по Postman для учебного стенда **Restful Booker**: цепочка CRUD-запросов с динамической передачей переменных окружения, автопроверками на JavaScript (`pm.test`), очисткой тестовых данных после прогона и запуском из консоли через Newman.
 
 ## Структура репозитория
 
-| Путь | Описание |
-| :--- | :--- |
-| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | Коллекция Postman v2.1 с 6 последовательными запросами и автопроверками `pm.test` |
-| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Файл окружения (`base_url`, учетные данные и переменные `token` / `booking_id`) |
+| Путь (RU) | Путь (EN) | Описание |
+| :--- | :--- | :--- |
+| [`postman_cheat_sheet.ru.md`](postman_cheat_sheet.ru.md) | [`postman_cheat_sheet.md`](postman_cheat_sheet.md) | Шпаргалка для QA: области видимости переменных, типовые проверки `pm.test`, валидация JSON, отладка ошибок `401`/`403` и команды Newman |
+| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | Коллекция Postman v2.1 с 6 последовательными запросами и автопроверками `pm.test` |
+| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Файл окружения (`base_url`, учетные данные и переменные `token` / `booking_id`) |
 
 ## Покрытые тестовые сценарии
 
@@ -32,3 +33,4 @@
 npm install -g newman
 newman run collections/restful-booker.postman_collection.json \
   -e environments/restful-booker-prod.postman_environment.json
+```
