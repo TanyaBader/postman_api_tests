@@ -2,14 +2,15 @@
 
 🌐 [Читать на русском](README.ru.md)
 
-An end-to-end API testing collection built in Postman for the **Restful Booker** REST API, featuring dynamic environment variables, chained CRUD requests, post-response `pm.test` assertions, test data cleanup, and CLI execution via Newman.
+An end-to-end API testing collection and practical reference built in Postman for the **Restful Booker** REST API, featuring dynamic environment variables, chained CRUD requests, post-response `pm.test` assertions, test data cleanup, and CLI execution via Newman.
 
 ## Repository Structure
 
-| Path | Description |
-| :--- | :--- |
-| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | Postman Collection v2.1 with 6 ordered requests and JavaScript `pm.test` assertions |
-| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Environment variables (`base_url`, credentials, and dynamic `token` / `booking_id` placeholders) |
+| Path (EN) | Path (RU) | Description |
+| :--- | :--- | :--- |
+| [`postman_cheat_sheet.md`](postman_cheat_sheet.md) | [`postman_cheat_sheet.ru.md`](postman_cheat_sheet.ru.md) | QA reference for variable scopes, `pm.test` assertions, JSON validation, troubleshooting `401`/`403` errors, and Newman CLI commands |
+| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | Postman Collection v2.1 with 6 ordered requests and JavaScript `pm.test` assertions |
+| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Environment variables (`base_url`, credentials, and dynamic `token` / `booking_id` placeholders) |
 
 ## Test Scenarios Covered
 
