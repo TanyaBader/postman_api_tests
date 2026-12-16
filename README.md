@@ -1,45 +1,56 @@
-# Postman API Tests - Restful Booker QA Suite
+# Postman API Tests — Restful Booker & DummyJSON QA Suite
 
 🌐 [Читать на русском](README.ru.md)
 
-An end-to-end API testing collection, practical reference, and CI workflow built in Postman for the **Restful Booker** REST API, featuring dynamic environment variables, chained CRUD requests, post-response `pm.test` assertions, test data cleanup, CLI execution via Newman, and automated runs in GitHub Actions.
+End-to-end, contract, and data-driven API test suites, a practical QA reference guide, and a GitHub Actions CI workflow for **Restful Booker** and **DummyJSON**: chained CRUD requests with dynamic environment variables, JSON Schema validation (`tv4`), data-driven runs with external iteration datasets, JavaScript assertions (`pm.test`), post-run test data cleanup, CLI execution via Newman, and automated runs in GitHub Actions.
 
 ## Repository Structure
 
-| Path (EN)                                                                                                                | Path (RU)                                                                                                                | Description                                                                                                                          |
-| :----------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| [`.github/workflows/newman.yml`](.github/workflows/newman.yml)                                                           | [`.github/workflows/newman.yml`](.github/workflows/newman.yml)                                                           | GitHub Actions workflow that runs the collection via Newman on `push` / `pull_request` to `main` or manual `workflow_dispatch`       |
-| [`postman_cheat_sheet.md`](postman_cheat_sheet.md)                                                                       | [`postman_cheat_sheet.ru.md`](postman_cheat_sheet.ru.md)                                                                 | QA reference for variable scopes, `pm.test` assertions, JSON validation, troubleshooting `401`/`403` errors, and Newman CLI commands |
-| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json)               | [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json)               | Postman Collection v2.1 with 6 ordered requests and JavaScript `pm.test` assertions                                                  |
-| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Environment variables (`base_url`, credentials, and dynamic `token` / `booking_id` placeholders)                                     |
+| Path (EN) | Path (RU) | Description |
+| :--- | :--- | :--- |
+| [`.github/workflows/newman.yml`](.github/workflows/newman.yml) | [`.github/workflows/newman.yml`](.github/workflows/newman.yml) | GitHub Actions workflow running both collections via Newman on `push` / `pull_request` to `main` or manually (`workflow_dispatch`) |
+| [`postman_cheat_sheet.md`](postman_cheat_sheet.md) | [`postman_cheat_sheet.ru.md`](postman_cheat_sheet.ru.md) | QA cheat sheet: variable scopes, common `pm.test` assertions, JSON validation, `401`/`403` debugging, and Newman CLI commands |
+| [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | [`collections/restful-booker.postman_collection.json`](collections/restful-booker.postman_collection.json) | Postman v2.1 collection with 6 sequential CRUD/Auth requests for **Restful Booker** and `pm.test` assertions |
+| [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | [`environments/restful-booker-prod.postman_environment.json`](environments/restful-booker-prod.postman_environment.json) | Environment file (`base_url`, credentials, and `token` / `booking_id` variables) |
+| [`collections/dummyjson-contract-ddt.postman_collection.json`](collections/dummyjson-contract-ddt.postman_collection.json) | [`collections/dummyjson-contract-ddt.postman_collection.json`](collections/dummyjson-contract-ddt.postman_collection.json) | **DummyJSON** collection covering JSON Schema contract validation (`tv4`) and data-driven login tests |
+| [`data/dummyjson-login-data.json`](data/dummyjson-login-data.json) | [`data/dummyjson-login-data.json`](data/dummyjson-login-data.json) | External test dataset (4 iterations: valid login, wrong password, non-existent user, empty fields) for DDT runs |
 
-## Test Scenarios Covered
+## Covered Test Scenarios
 
-1. **`01. Auth - Create Token` (`POST /auth`)** - authenticates with test credentials, verifies HTTP `200`, checks response time (`< 3000ms`), and stores the returned `token` in the active environment.
-2. **`02. Bookings - Create Booking` (`POST /booking`)** - creates a new booking payload, verifies HTTP `200` and returned fields, and saves `bookingid` as `{{booking_id}}`.
-3. **`03. Bookings - Get Created Booking` (`GET /booking/{{booking_id}}`)** - retrieves the newly created record by ID and validates guest details and check-in/check-out dates.
-4. **`04. Bookings - Partial Update (PATCH)` (`PATCH /booking/{{booking_id}}`)** - sends `Cookie: token={{token}}` along with `Content-Type` and `Accept` headers to update `totalprice` and `additionalneeds`, asserting HTTP `200` and updated values.
-5. **`05. Bookings - Delete Booking (Cleanup)` (`DELETE /booking/{{booking_id}}`)** - removes the test booking using the auth token (`Cookie: token={{token}}`) and verifies HTTP `201 Created` to keep the test environment clean.
-6. **`06. Negative - Get Non-Existent Booking` (`GET /booking/999999999`)** - verifies that requesting a non-existent booking ID returns HTTP `404 Not Found`.
+### 1. Restful Booker (End-to-End CRUD & Auth)
+1. **`01. Auth - Create Token` (`POST /auth`)** — retrieves an auth token, verifies HTTP `200` and response time (`< 3000 ms`), and saves `token` to the active environment.
+2. **`02. Bookings - Create Booking` (`POST /booking`)** — creates a new booking, verifies HTTP `200` and response payload fields, and stores `bookingid` in `{{booking_id}}`.
+3. **`03. Bookings - Get Created Booking` (`GET /booking/{{booking_id}}`)** — fetches the created booking by ID and verifies guest details and check-in/check-out dates.
+4. **`04. Bookings - Partial Update (PATCH)` (`PATCH /booking/{{booking_id}}`)** — sends `Cookie: token={{token}}` along with `Content-Type` and `Accept`, updates `totalprice` and `additionalneeds`, and verifies HTTP `200` and updated values.
+5. **`05. Bookings - Delete Booking (Cleanup)` (`DELETE /booking/{{booking_id}}`)** — deletes the test booking using `Cookie: token={{token}}` and asserts HTTP `201 Created` for clean teardown.
+6. **`06. Negative - Get Non-Existent Booking` (`GET /booking/999999999`)** — negative check verifying that requesting a non-existent ID returns `404 Not Found`.
+
+### 2. DummyJSON (Contract Testing & Data-Driven)
+1. **`Auth - Data-Driven Login ({{caseName}})` (`POST /auth/login`)** — executes 4 iterations from `data/dummyjson-login-data.json`: verifies `accessToken` issuance (`200 OK`) for valid credentials and expected error messages (`400 Bad Request`) for invalid password, non-existent user, and empty fields.
+2. **`Products - Contract & JSON Schema Check` (`GET /products/1`)** — asserts `200 OK`, response time (`< 1500 ms`), and strict response structure, required keys, and field types against a JSON Schema (`tv4.validate`).
 
 ## How to Run
 
-### Option 1: Postman Desktop App
-1. Import both files from `collections/` and `environments/` into Postman.
-2. Select **Restful Booker Public** in the top-right environment dropdown.
-3. Open **Restful Booker CRUD & Auth QA Suite** and click **Run collection** to execute steps `01 → 06` sequentially.
+### Option 1: Via Postman Desktop / Web App
+1. Import the files from `collections/` and `environments/` into Postman.
+2. For **Restful Booker**, select **Restful Booker Public** as the active environment in the top-right corner and click **Run collection** to execute steps `01 → 06`.
+3. For **DummyJSON - Contract & Data-Driven Tests**, click **Run collection**, choose **Select File** in the **Runner** window to attach `data/dummyjson-login-data.json`, and start the run.
 
-### Option 2: Command Line (Newman)
+### Option 2: From Terminal via Newman
 ```bash
-npm install -g newman
-newman run collections/restful-booker.postman_collection.json \
+  npm install -g newman
+
+# Run Restful Booker E2E collection
+  newman run collections/restful-booker.postman_collection.json \
   -e environments/restful-booker-prod.postman_environment.json
+
+# Run DummyJSON Contract & Data-Driven collection
+  newman run collections/dummyjson-contract-ddt.postman_collection.json \
+  -d data/dummyjson-login-data.json
 ````
 
-### Option 3: GitHub Actions (Automated CI)
+### Option 3: Automated Execution via GitHub Actions
 
-The workflow in [`.github/workflows/newman.yml`](.github/workflows/newman.yml) sets up Node.js, installs `newman`, and runs the suite automatically:
-
-- On every `push` or `pull_request` targeting `main`.
-- On demand from the **Actions** tab via **Run workflow** (`workflow_dispatch`).
-- With `--bail` enabled so the run stops immediately on the first failed request or `pm.test` assertion.
+The workflow in [`.github/workflows/newman.yml`](.github/workflows/newman.yml) sets up Node.js, installs `newman`, and executes both collections sequentially:
+- Automatically on every `push` or `pull_request` to `main`.
+- Manually from the **Actions** tab on GitHub via **Run workflow** (`workflow_dispatch`).
