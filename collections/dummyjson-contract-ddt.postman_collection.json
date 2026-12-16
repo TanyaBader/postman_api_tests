@@ -1,0 +1,134 @@
+{
+    "info": {
+      "name": "DummyJSON - Contract & Data-Driven Tests",
+      "description": "Contract validation (JSON Schema) and Data-Driven login testing based on public DummyJSON API documentation.",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Auth - Data-Driven Login ({{caseName}})",
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "const expectedStatus = pm.iterationData.get('expectedStatus');",
+                "const expectToken = pm.iterationData.get('expectToken');",
+                "const expectedError = pm.iterationData.get('expectedError');",
+                "const caseName = pm.iterationData.get('caseName');",
+                "",
+                "pm.test(`[${caseName}] Status code is ${expectedStatus}`, function () {",
+                "    pm.response.to.have.status(expectedStatus);",
+                "});",
+                "",
+                "const jsonData = pm.response.json();",
+                "",
+                "if (expectToken) {",
+                "    pm.test(`[${caseName}] Response contains accessToken and user profile`, function () {",
+                "        pm.expect(jsonData).to.have.property('accessToken').that.is.a('string').and.is.not.empty;",
+                "        pm.expect(jsonData).to.have.property('username', pm.iterationData.get('username'));",
+                "    });",
+                "} else {",
+                "    pm.test(`[${caseName}] Error message matches contract`, function () {",
+                "        pm.expect(jsonData).to.have.property('message', expectedError);",
+                "        pm.expect(jsonData).to.not.have.property('accessToken');",
+                "    });",
+                "}"
+              ]
+            }
+          }
+        ],
+        "request": {
+          "method": "POST",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+          },
+          "url": {
+            "raw": "https://dummyjson.com/auth/login",
+            "protocol": "https",
+            "host": [
+              "dummyjson",
+              "com"
+            ],
+            "path": [
+              "auth",
+              "login"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Products - Contract & JSON Schema Check",
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status code is 200 OK', function () {",
+                "    pm.response.to.have.status(200);",
+                "});",
+                "",
+                "pm.test('Response time is under 1500ms', function () {",
+                "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                "});",
+                "",
+                "const productSchema = {",
+                "    type: 'object',",
+                "    required: ['id', 'title', 'description', 'category', 'price', 'rating', 'stock', 'tags'],",
+                "    properties: {",
+                "        id: { type: 'number' },",
+                "        title: { type: 'string' },",
+                "        description: { type: 'string' },",
+                "        category: { type: 'string' },",
+                "        price: { type: 'number' },",
+                "        rating: { type: 'number' },",
+                "        stock: { type: 'number' },",
+                "        tags: {",
+                "            type: 'array',",
+                "            items: { type: 'string' }",
+                "        }",
+                "    }",
+                "};",
+                "",
+                "pm.test('Response matches Product JSON Schema', function () {",
+                "    const jsonData = pm.response.json();",
+                "    const valid = tv4.validate(jsonData, productSchema);",
+                "    pm.expect(valid, tv4.error ? tv4.error.message : '').to.be.true;",
+                "});"
+              ]
+            }
+          }
+        ],
+        "request": {
+          "method": "GET",
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "url": {
+            "raw": "https://dummyjson.com/products/1",
+            "protocol": "https",
+            "host": [
+              "dummyjson",
+              "com"
+            ],
+            "path": [
+              "products",
+              "1"
+            ]
+          }
+        }
+      }
+    ]
+  }

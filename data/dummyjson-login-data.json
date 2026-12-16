@@ -1,0 +1,34 @@
+[
+    {
+      "caseName": "Valid credentials (emilys)",
+      "username": "emilys",
+      "password": "emilyspass",
+      "expectedStatus": 200,
+      "expectToken": true,
+      "expectedError": ""
+    },
+    {
+      "caseName": "Invalid password",
+      "username": "emilys",
+      "password": "wrong_password_123",
+      "expectedStatus": 400,
+      "expectToken": false,
+      "expectedError": "Invalid credentials"
+    },
+    {
+      "caseName": "Non-existent user",
+      "username": "non_existent_qa_user_999",
+      "password": "some_password",
+      "expectedStatus": 400,
+      "expectToken": false,
+      "expectedError": "Invalid credentials"
+    },
+    {
+      "caseName": "Empty credentials",
+      "username": "",
+      "password": "",
+      "expectedStatus": 400,
+      "expectToken": false,
+      "expectedError": "Username and password required"
+    }
+  ]

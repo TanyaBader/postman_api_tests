@@ -2,33 +2,29 @@ name: Postman API Tests (Newman)
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  run-newman:
+  newman-tests:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
-        with:
-          ref: main
-          fetch-depth: 0
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '20'
 
-      - name: Install Newman CLI
+      - name: Install Newman
         run: npm install -g newman
 
-      - name: Run Restful Booker collection
-        run: >
-          newman run collections/restful-booker.postman_collection.json
-          -e environments/restful-booker-prod.postman_environment.json
-          --reporters cli
-          --bail
+      - name: Run Restful Booker E2E Collection
+        run: newman run collections/restful-booker.postman_collection.json -e environments/restful-booker-prod.postman_environment.json
+
+      - name: Run DummyJSON Contract & Data-Driven Collection
+        run: newman run collections/dummyjson-contract-ddt.postman_collection.json -d data/dummyjson-login-data.json
