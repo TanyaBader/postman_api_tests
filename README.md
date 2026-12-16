@@ -1,4 +1,4 @@
-# Postman API Tests — Restful Booker & DummyJSON QA Suite
+# Postman API Tests - Restful Booker & DummyJSON QA Suite
 
 🌐 [Читать на русском](README.ru.md)
 
@@ -18,16 +18,16 @@ End-to-end, contract, and data-driven API test suites, a practical QA reference 
 ## Covered Test Scenarios
 
 ### 1. Restful Booker (End-to-End CRUD & Auth)
-1. **`01. Auth - Create Token` (`POST /auth`)** — retrieves an auth token, verifies HTTP `200` and response time (`< 3000 ms`), and saves `token` to the active environment.
-2. **`02. Bookings - Create Booking` (`POST /booking`)** — creates a new booking, verifies HTTP `200` and response payload fields, and stores `bookingid` in `{{booking_id}}`.
-3. **`03. Bookings - Get Created Booking` (`GET /booking/{{booking_id}}`)** — fetches the created booking by ID and verifies guest details and check-in/check-out dates.
-4. **`04. Bookings - Partial Update (PATCH)` (`PATCH /booking/{{booking_id}}`)** — sends `Cookie: token={{token}}` along with `Content-Type` and `Accept`, updates `totalprice` and `additionalneeds`, and verifies HTTP `200` and updated values.
-5. **`05. Bookings - Delete Booking (Cleanup)` (`DELETE /booking/{{booking_id}}`)** — deletes the test booking using `Cookie: token={{token}}` and asserts HTTP `201 Created` for clean teardown.
-6. **`06. Negative - Get Non-Existent Booking` (`GET /booking/999999999`)** — negative check verifying that requesting a non-existent ID returns `404 Not Found`.
+1. **`01. Auth - Create Token` (`POST /auth`)** - retrieves an auth token, verifies HTTP `200` and response time (`< 3000 ms`), and saves `token` to the active environment.
+2. **`02. Bookings - Create Booking` (`POST /booking`)** - creates a new booking, verifies HTTP `200` and response payload fields, and stores `bookingid` in `{{booking_id}}`.
+3. **`03. Bookings - Get Created Booking` (`GET /booking/{{booking_id}}`)** - fetches the created booking by ID and verifies guest details and check-in/check-out dates.
+4. **`04. Bookings - Partial Update (PATCH)` (`PATCH /booking/{{booking_id}}`)** - sends `Cookie: token={{token}}` along with `Content-Type` and `Accept`, updates `totalprice` and `additionalneeds`, and verifies HTTP `200` and updated values.
+5. **`05. Bookings - Delete Booking (Cleanup)` (`DELETE /booking/{{booking_id}}`)** - deletes the test booking using `Cookie: token={{token}}` and asserts HTTP `201 Created` for clean teardown.
+6. **`06. Negative - Get Non-Existent Booking` (`GET /booking/999999999`)** - negative check verifying that requesting a non-existent ID returns `404 Not Found`.
 
 ### 2. DummyJSON (Contract Testing & Data-Driven)
-1. **`Auth - Data-Driven Login ({{caseName}})` (`POST /auth/login`)** — executes 4 iterations from `data/dummyjson-login-data.json`: verifies `accessToken` issuance (`200 OK`) for valid credentials and expected error messages (`400 Bad Request`) for invalid password, non-existent user, and empty fields.
-2. **`Products - Contract & JSON Schema Check` (`GET /products/1`)** — asserts `200 OK`, response time (`< 1500 ms`), and strict response structure, required keys, and field types against a JSON Schema (`tv4.validate`).
+1. **`Auth - Data-Driven Login ({{caseName}})` (`POST /auth/login`)** - executes 4 iterations from `data/dummyjson-login-data.json`: verifies `accessToken` issuance (`200 OK`) for valid credentials and expected error messages (`400 Bad Request`) for invalid password, non-existent user, and empty fields.
+2. **`Products - Contract & JSON Schema Check` (`GET /products/1`)** - asserts `200 OK`, response time (`< 1500 ms`), and strict response structure, required keys, and field types against a JSON Schema (`tv4.validate`).
 
 ## How to Run
 
