@@ -51,6 +51,6 @@ npm install -g newman
 
 ### Вариант 3: Автоматический запуск через GitHub Actions
 
-Конфигурация в [`.github/workflows/newman.yml`](https://www.google.com/search?q=.github/workflows/newman.yml) поднимает окружение с Node.js, ставит `newman` и последовательно запускает обе коллекции:
+Конфигурация в [`.github/workflows/newman.yml`](.github/workflows/newman.yml) поднимает окружение с Node.js, ставит `newman` и последовательно запускает обе коллекции:
 - Автоматически при каждом `push` или `pull_request` в ветку `main`.
 - Вручную со вкладки **Actions** в GitHub через кнопку **Run workflow** (`workflow_dispatch`).
